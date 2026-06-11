@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Admisiones | Colegio</title>
+  <style>
+    :root {
+      --primary: #12372a;
+      --primary-2: #1f5f45;
+      --gold: #d4af37;
+      --bg: #f4f7f6;
+      --white: #ffffff;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --border: #d9e2dc;
+      --danger: #b42318;
+      --warning: #b7791f;
+      --success: #137333;
+      --info: #1d4ed8;
+      --shadow: 0 16px 40px rgba(18, 55, 42, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .hidden { display: none !important; }
+
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(212, 175, 55, 0.25), transparent 32%),
+        linear-gradient(135deg, #12372a 0%, #1f5f45 55%, #0f241d 100%);
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .logo-box {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .login-card h1 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 29px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 7px;
+      font-size: 13px;
+      color: #344054;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16);
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .form-group { margin-bottom: 15px; }
+
+    .btn {
+      border: none;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-gold { background: var(--gold); color: #172313; }
+    .btn-light { background: #eef5f1; color: var(--primary); }
+    .btn-danger { background: #fee4e2; color: var(--danger); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-full { width: 100%; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #12372a, #0d241b);
+      color: #fff;
+      padding: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 18px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--gold);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .brand strong { display: block; font-size: 16px; }
+    .brand span { font-size: 12px; color: #d9e2dc; }
+
+    .menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #e8f0eb;
+      border: none;
+      padding: 13px 14px;
+      border-radius: 13px;
+      margin: 4px 0;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      background: rgba(212, 175, 55, 0.16);
+      color: #fff;
+    }
+
+    .main {
+      padding: 26px;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .topbar h2 { margin: 0; color: var(--primary); }
+    .topbar p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      color: var(--primary);
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      min-height: 128px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      right: -28px;
+      bottom: -28px;
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .stat span { color: var(--muted); font-size: 14px; }
+    .stat strong { display: block; font-size: 34px; color: var(--primary); margin-top: 10px; }
+    .stat .emoji { font-size: 34px; z-index: 1; }
+
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 12px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f6f2;
+      color: var(--primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:hover td { background: #fbfdfc; }
+
+    .badge {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid transparent;
+    }
+
+    .badge.inscrito { background: #eef5ff; color: var(--info); border-color: #bfdbfe; }
+    .badge.documentos { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    .badge.entrevista { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .badge.admitido { background: #ecfdf3; color: var(--success); border-color: #bbf7d0; }
+    .badge.rechazado { background: #fef3f2; color: var(--danger); border-color: #fecaca; }
+    .badge.lista { background: #fefce8; color: #a16207; border-color: #fde68a; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .toolbar input, .toolbar select {
+      max-width: 260px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .notice {
+      border-left: 5px solid var(--gold);
+      background: #fffaf0;
+      padding: 14px;
+      border-radius: 14px;
+      color: #694d0f;
+      line-height: 1.45;
+    }
+
+    .empty {
+      padding: 26px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: #fbfdfc;
+    }
+
+    .print-area {
+      display: none;
+      background: #fff;
+      color: #111827;
+    }
+
+    .certificate {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 22mm;
+      margin: auto;
+      background: #fff;
+      position: relative;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .certificate::before {
+      content: "";
+      position: absolute;
+      inset: 11mm;
+      border: 3px double #12372a;
+      pointer-events: none;
+    }
+
+    .cert-head {
+      text-align: center;
+      border-bottom: 3px solid #d4af37;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .cert-logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      margin: 0 auto 10px;
+      background: #12372a;
+      color: #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .cert-head h1 {
+      margin: 0;
+      color: #12372a;
+      font-size: 25px;
+      text-transform: uppercase;
+    }
+
+    .cert-head p { margin: 5px 0; color: #475467; font-size: 13px; }
+
+    .cert-title {
+      text-align: center;
+      color: #12372a;
+      font-size: 22px;
+      margin: 25px 0 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      margin: 18px 0;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .cert-item {
+      border: 1px solid #d9e2dc;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .cert-item strong {
+      display: block;
+      color: #12372a;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      font-family: Arial, sans-serif;
+      min-width: auto;
+    }
+
+    .cert-table th,
+    .cert-table td {
+      border: 1px solid #d9e2dc;
+      padding: 9px;
+      font-size: 13px;
+    }
+
+    .cert-table th {
+      background: #12372a;
+      color: #fff;
+    }
+
+    .signature-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 56px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .signature-line {
+      border-top: 1px solid #111827;
+      padding-top: 8px;
+      font-size: 13px;
+    }
+
+    .mobile-toggle { display: none; }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: relative;
+        height: auto;
+        display: none;
+      }
+      .sidebar.open { display: block; }
+      .mobile-toggle { display: inline-flex; }
+      .grid-2, .grid-3, .grid-4, .form-row { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .main { padding: 16px; }
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      .print-area, .print-area * { visibility: visible !important; }
+      .print-area { display: block !important; position: absolute; inset: 0; }
+      .certificate { box-shadow: none; width: auto; min-height: auto; margin: 0; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo-box">A</div>
+      <h1>Admisiones Colegio</h1>
+      <p>Ingreso privado para gestionar aspirantes, entrevistas, documentos, pagos de inscripción y resultados de admisión.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input id="username" type="text" placeholder="Ingrese usuario" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" placeholder="Ingrese contraseña" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Iniciar sesión</button>
+        <p id="loginError" class="hidden" style="color:#b42318;font-weight:700;">Usuario o contraseña incorrectos.</p>
+      </form>
+      <div class="notice" style="margin-top:18px;">
+        Ingresa con el usuario creado en Firebase. Ejemplo: <strong>1087812026</strong> y tu contraseña registrada.
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+          <strong id="sideSchoolName">Colegio San Gabriel</strong>
+          <span>Área de Admisiones</span>
+        </div>
+      </div>
+      <nav class="menu">
+        <button class="active" data-section="dashboard">📊 Dashboard</button>
+        <button data-section="aspirantes">👧 Aspirantes</button>
+        <button data-section="nuevo">➕ Nueva inscripción</button>
+        <button data-section="documentos">📁 Documentos</button>
+        <button data-section="entrevistas">🗓️ Entrevistas</button>
+        <button data-section="resultados">✅ Resultados</button>
+        <button data-section="pagos">💳 Pagos inscripción</button>
+        <button data-section="reportes">📈 Reportes</button>
+        <button data-section="configuracion">⚙️ Configuración</button>
+      </nav>
+      <button class="btn btn-gold btn-full" style="margin-top:18px;" onclick="logout()">Cerrar sesión</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <button class="btn btn-light mobile-toggle" onclick="toggleSidebar()">☰ Menú</button>
+          <h2 id="pageTitle">Dashboard de admisiones</h2>
+          <p id="pageSubtitle">Control general del proceso de admisión escolar.</p>
+        </div>
+        <div class="toolbar" style="margin:0;">
+          <button class="btn btn-outline" onclick="exportJSON()">Exportar JSON</button>
+          <button class="btn btn-outline" onclick="exportCSV()">Exportar CSV</button>
+          <button class="btn btn-primary" onclick="showSection('nuevo')">Nueva inscripción</button>
+        </div>
+      </div>
+
+      <section id="dashboard" class="section active">
+        <div class="grid grid-4">
+          <div class="card stat"><div><span>Total aspirantes</span><strong id="statTotal">0</strong></div><div class="emoji">👥</div></div>
+          <div class="card stat"><div><span>Admitidos</span><strong id="statAdmitidos">0</strong></div><div class="emoji">✅</div></div>
+          <div class="card stat"><div><span>Entrevistas pendientes</span><strong id="statEntrevistas">0</strong></div><div class="emoji">🗓️</div></div>
+          <div class="card stat"><div><span>Pagos pendientes</span><strong id="statPagos">0</strong></div><div class="emoji">💳</div></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:18px;">
+          <div class="card">
+            <h3>Últimos aspirantes registrados</h3>
+            <div class="table-wrap"><table><thead><tr><th>Aspirante</th><th>Grado</th><th>Estado</th><th>Fecha</th></tr></thead><tbody id="lastApplicantsTable"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>Resumen por estado</h3>
+            <div id="statusSummary"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aspirantes" class="section">
+        <div class="card">
+          <h3>Listado de aspirantes</h3>
+          <div class="toolbar">
+            <input id="searchApplicant" type="text" placeholder="Buscar por nombre, documento o acudiente" oninput="renderApplicants()" />
+            <select id="filterGrade" onchange="renderApplicants()"><option value="">Todos los grados</option></select>
+            <select id="filterStatus" onchange="renderApplicants()">
+              <option value="">Todos los estados</option>
+              <option>Inscrito</option>
+              <option>Documentos pendientes</option>
+              <option>Entrevista programada</option>
+              <option>Lista de espera</option>
+              <option>Admitido</option>
+              <option>Rechazado</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Aspirante</th><th>Documento</th><th>Grado</th><th>Acudiente</th><th>Estado</th><th>Pago</th><th>Acciones</th></tr></thead>
+              <tbody id="applicantsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="nuevo" class="section">
+        <div class="card">
+          <h3 id="formTitle">Nueva inscripción</h3>
+          <form id="applicantForm">
+            <input type="hidden" id="editingId" />
+            <div class="form-row">
+              <div class="form-group"><label>Nombre completo del aspirante</label><input id="studentName" required /></div>
+              <div class="form-group"><label>Tipo de documento</label><select id="docType"><option>Registro civil</option><option>Tarjeta de identidad</option><option>Cédula de ciudadanía</option><option>Pasaporte</option></select></div>
+              <div class="form-group"><label>Número de documento</label><input id="docNumber" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Fecha de nacimiento</label><input id="birthDate" type="date" /></div>
+              <div class="form-group"><label>Grado al que aspira</label><select id="gradeSelect" required></select></div>
+              <div class="form-group"><label>Año lectivo</label><input id="schoolYear" type="number" min="2024" max="2035" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Institución de procedencia</label><input id="previousSchool" /></div>
+              <div class="form-group"><label>Promedio anterior</label><input id="previousAverage" type="number" step="0.1" min="0" max="5" /></div>
+              <div class="form-group"><label>Estado del proceso</label><select id="statusSelect"><option>Inscrito</option><option>Documentos pendientes</option><option>Entrevista programada</option><option>Lista de espera</option><option>Admitido</option><option>Rechazado</option></select></div>
+            </div>
+            <h3>Datos del acudiente</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Nombre del acudiente</label><input id="guardianName" required /></div>
+              <div class="form-group"><label>Teléfono</label><input id="guardianPhone" /></div>
+              <div class="form-group"><label>Correo electrónico</label><input id="guardianEmail" type="email" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Parentesco</label><select id="relationship"><option>Madre</option><option>Padre</option><option>Acudiente</option><option>Otro familiar</option></select></div>
+              <div class="form-group"><label>Dirección</label><input id="address" /></div>
+              <div class="form-group"><label>Ciudad</label><input id="city" value="Cali" /></div>
+            </div>
+            <h3>Proceso de admisión</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Fecha de entrevista</label><input id="interviewDate" type="datetime-local" /></div>
+              <div class="form-group"><label>Entrevistador</label><input id="interviewer" /></div>
+              <div class="form-group"><label>Resultado entrevista</label><select id="interviewResult"><option>Pendiente</option><option>Excelente</option><option>Adecuado</option><option>Requiere revisión</option><option>No recomendado</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Valor inscripción</label><input id="feeAmount" type="number" min="0" /></div>
+              <div class="form-group"><label>Estado de pago</label><select id="paymentStatus"><option>Pendiente</option><option>Pagado</option><option>Exonerado</option></select></div>
+              <div class="form-group"><label>Medio de pago</label><select id="paymentMethod"><option>No aplica</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>PSE</option></select></div>
+            </div>
+            <div class="form-group"><label>Observaciones generales</label><textarea id="notes" placeholder="Observaciones académicas, familiares o administrativas del proceso."></textarea></div>
+            <div class="toolbar">
+              <button class="btn btn-primary" type="submit">Guardar inscripción</button>
+              <button class="btn btn-light" type="button" onclick="clearForm()">Limpiar formulario</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="documentos" class="section">
+        <div class="card">
+          <h3>Control de documentos</h3>
+          <div class="notice">Marca los documentos recibidos para cada aspirante. Esto queda guardado en Firebase.</div>
+          <div class="table-wrap" style="margin-top:14px;">
+            <table>
+              <thead><tr><th>Aspirante</th><th>Registro/TI</th><th>Notas</th><th>EPS</th><th>Foto</th><th>Paz y salvo</th><th>Formulario</th><th>Progreso</th></tr></thead>
+              <tbody id="documentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="entrevistas" class="section">
+        <div class="card">
+          <h3>Agenda de entrevistas</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Aspirante</th><th>Grado</th><th>Fecha entrevista</th><th>Entrevistador</th><th>Resultado</th><th>Acciones</th></tr></thead>
+              <tbody id="interviewsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultados" class="section">
+        <div class="card">
+          <h3>Resultados de admisión</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Aspirante</th><th>Grado</th><th>Promedio previo</th><th>Entrevista</th><th>Estado final</th><th>Cambiar estado</th><th>Imprimir</th></tr></thead>
+              <tbody id="resultsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="pagos" class="section">
+        <div class="card">
+          <h3>Pagos de inscripción</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Aspirante</th><th>Grado</th><th>Valor</th><th>Estado</th><th>Medio</th><th>Acción</th></tr></thead>
+              <tbody id="paymentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="reportes" class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Reporte general</h3>
+            <div id="generalReport"></div>
+            <button class="btn btn-primary" onclick="window.print()">Imprimir reporte visible</button>
+          </div>
+          <div class="card">
+            <h3>Acciones rápidas</h3>
+            <div class="toolbar">
+              <button class="btn btn-outline" onclick="exportJSON()">Exportar base JSON</button>
+              <button class="btn btn-outline" onclick="exportCSV()">Exportar tabla CSV</button>
+              <button class="btn btn-danger" onclick="resetDemo()">Restaurar demo</button>
+            </div>
+            <div class="notice">Esta información se guarda en Cloud Firestore y se recupera al volver a iniciar sesión.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="configuracion" class="section">
+        <div class="card">
+          <h3>Configuración institucional</h3>
+          <form id="settingsForm">
+            <div class="form-row">
+              <div class="form-group"><label>Nombre del colegio</label><input id="schoolName" /></div>
+              <div class="form-group"><label>NIT</label><input id="schoolNit" /></div>
+              <div class="form-group"><label>Teléfono</label><input id="schoolPhone" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Correo</label><input id="schoolEmail" type="email" /></div>
+              <div class="form-group"><label>Dirección</label><input id="schoolAddress" /></div>
+              <div class="form-group"><label>Valor inscripción por defecto</label><input id="defaultFee" type="number" min="0" /></div>
+            </div>
+            <div class="form-group"><label>Grados disponibles separados por coma</label><input id="gradesConfig" /></div>
+            <button class="btn btn-primary" type="submit">Guardar configuración</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="printArea" class="print-area"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCAN6AN3Ft5fsb0tcUermC9gT8qwNKGRK8",
+  authDomain: "school-sistem.firebaseapp.com",
+  projectId: "school-sistem",
+  storageBucket: "school-sistem.firebasestorage.app",
+  messagingSenderId: "122938450166",
+  appId: "1:122938450166:web:5b533226baa3936b448cd7",
+  measurementId: "G-HB5S35XRJP"
+};
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const db = getFirestore(firebaseApp);
+    let currentUser = null;
+
+    const defaultState = {
+      settings: {
+        schoolName: 'Colegio San Gabriel',
+        nit: '900.000.000-1',
+        phone: '300 000 0000',
+        email: 'admisiones@colegiosangabriel.edu.co',
+        address: 'Calle 10 # 25-40, Cali, Colombia',
+        defaultFee: 120000,
+        grades: ['Prejardín', 'Jardín', 'Transición', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Once']
+      },
+      applicants: [
+        {
+          id: crypto.randomUUID(), studentName: 'Mariana Torres Gómez', docType: 'Tarjeta de identidad', docNumber: '1122334455', birthDate: '2015-04-12', grade: 'Quinto', schoolYear: new Date().getFullYear(), previousSchool: 'Colegio Los Andes', previousAverage: 4.4,
+          guardianName: 'Claudia Gómez', guardianPhone: '315 222 3344', guardianEmail: 'claudia@example.com', relationship: 'Madre', address: 'Cra 65 # 12-30', city: 'Cali',
+          status: 'Entrevista programada', interviewDate: '', interviewer: 'Coordinación académica', interviewResult: 'Pendiente', feeAmount: 120000, paymentStatus: 'Pagado', paymentMethod: 'Transferencia', notes: 'Aspirante con buen desempeño académico.',
+          documents: { idDoc: true, grades: true, eps: false, photo: true, clearance: false, form: true }, createdAt: new Date().toISOString()
+        },
+        {
+          id: crypto.randomUUID(), studentName: 'Samuel Rojas Peña', docType: 'Registro civil', docNumber: '9988776655', birthDate: '2019-08-22', grade: 'Transición', schoolYear: new Date().getFullYear(), previousSchool: 'Jardín Infantil Arcoíris', previousAverage: 4.7,
+          guardianName: 'Andrés Rojas', guardianPhone: '310 555 1100', guardianEmail: 'andres@example.com', relationship: 'Padre', address: 'Av. 4N # 18-90', city: 'Cali',
+          status: 'Admitido', interviewDate: '', interviewer: 'Psicología', interviewResult: 'Excelente', feeAmount: 120000, paymentStatus: 'Pagado', paymentMethod: 'Efectivo', notes: 'Familia informada sobre proceso de matrícula.',
+          documents: { idDoc: true, grades: true, eps: true, photo: true, clearance: true, form: true }, createdAt: new Date().toISOString()
+        },
+        {
+          id: crypto.randomUUID(), studentName: 'Juan Esteban López', docType: 'Tarjeta de identidad', docNumber: '1010102020', birthDate: '2012-01-15', grade: 'Octavo', schoolYear: new Date().getFullYear(), previousSchool: 'Instituto Moderno', previousAverage: 3.6,
+          guardianName: 'Paola López', guardianPhone: '317 900 8899', guardianEmail: 'paola@example.com', relationship: 'Madre', address: 'Cl 5 # 80-20', city: 'Cali',
+          status: 'Documentos pendientes', interviewDate: '', interviewer: '', interviewResult: 'Pendiente', feeAmount: 120000, paymentStatus: 'Pendiente', paymentMethod: 'No aplica', notes: 'Pendiente certificado de notas actualizado.',
+          documents: { idDoc: true, grades: false, eps: false, photo: false, clearance: false, form: true }, createdAt: new Date().toISOString()
+        }
+      ]
+    };
+
+    let state = structuredClone(defaultState);
+
+    function admissionsDocRef() {
+      if (!currentUser) throw new Error('No hay usuario autenticado.');
+      return doc(db, 'usuarios', currentUser.uid, 'appData', 'admisiones');
+    }
+
+    async function loadStateFromFirebase() {
+      const ref = admissionsDocRef();
+      const snap = await getDoc(ref);
+
+      if (snap.exists()) {
+        const data = snap.data();
+        state = {
+          settings: data.settings || structuredClone(defaultState.settings),
+          applicants: Array.isArray(data.applicants) ? data.applicants : []
+        };
+      } else {
+        state = structuredClone(defaultState);
+        await setDoc(ref, { ...state, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      }
+    }
+
+    async function saveState() {
+      renderAll();
+
+      if (!currentUser) return;
+
+      try {
+        await setDoc(admissionsDocRef(), { ...state, updatedAt: serverTimestamp() }, { merge: true });
+      } catch (error) {
+        console.error('Error guardando en Firestore:', error);
+        alert('No se pudo guardar en Firebase. Revisa las reglas de Firestore o la consola.');
+      }
+    }
+
+    function formatMoney(value) {
+      return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(value || 0));
+    }
+
+    function formatDate(dateValue) {
+      if (!dateValue) return 'Sin programar';
+      const date = new Date(dateValue);
+      if (Number.isNaN(date.getTime())) return 'Sin programar';
+      return date.toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function statusClass(status) {
+      return status.toLowerCase()
+        .replaceAll(' ', '-')
+        .replace('documentos-pendientes', 'documentos')
+        .replace('entrevista-programada', 'entrevista')
+        .replace('lista-de-espera', 'lista');
+    }
+
+    function badge(status) {
+      return `<span class="badge ${statusClass(status)}">${status}</span>`;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const userInput = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const errorBox = document.getElementById('loginError');
+      errorBox.classList.add('hidden');
+      errorBox.textContent = 'Usuario o contraseña incorrectos.';
+
+      try {
+        let email = userInput;
+
+        if (!userInput.includes('@')) {
+          const loginSnap = await getDoc(doc(db, 'loginUsuarios', userInput));
+
+          if (!loginSnap.exists()) {
+            errorBox.textContent = 'Ese usuario no existe. Primero créalo desde registro.html.';
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          email = loginSnap.data().email;
+        }
+
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (error) {
+        console.error('Error de login:', error);
+        errorBox.textContent = `No se pudo iniciar sesión. Código: ${error.code || 'sin-código'}`;
+        errorBox.classList.remove('hidden');
+      }
+    });
+
+    async function logout() {
+      await signOut(auth);
+      document.getElementById('password').value = '';
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+
+      if (!user) {
+        document.getElementById('app').classList.add('hidden');
+        document.getElementById('loginPage').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        await loadStateFromFirebase();
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        renderAll();
+      } catch (error) {
+        console.error('Error cargando datos desde Firestore:', error);
+        document.getElementById('loginError').textContent = `Inicio correcto, pero no se pudieron cargar los datos. Código: ${error.code || 'sin-código'}`;
+        document.getElementById('loginError').classList.remove('hidden');
+        await signOut(auth);
+      }
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    document.querySelectorAll('.menu button').forEach(btn => {
+      btn.addEventListener('click', () => showSection(btn.dataset.section));
+    });
+
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.menu button').forEach(btn => btn.classList.toggle('active', btn.dataset.section === id));
+      const titles = {
+        dashboard: ['Dashboard de admisiones', 'Control general del proceso de admisión escolar.'],
+        aspirantes: ['Aspirantes', 'Consulta, filtra, edita e imprime fichas de aspirantes.'],
+        nuevo: ['Nueva inscripción', 'Registra la información completa del aspirante y su acudiente.'],
+        documentos: ['Documentos', 'Seguimiento de requisitos documentales por aspirante.'],
+        entrevistas: ['Entrevistas', 'Agenda y resultado de entrevistas de admisión.'],
+        resultados: ['Resultados', 'Decisiones finales del proceso de admisión.'],
+        pagos: ['Pagos de inscripción', 'Control de pagos por concepto de inscripción.'],
+        reportes: ['Reportes', 'Resumen administrativo y exportación de datos.'],
+        configuracion: ['Configuración', 'Datos institucionales y parámetros generales.']
+      };
+      document.getElementById('pageTitle').textContent = titles[id][0];
+      document.getElementById('pageSubtitle').textContent = titles[id][1];
+      if (window.innerWidth < 980) document.getElementById('sidebar').classList.remove('open');
+      renderAll();
+    }
+
+    function renderAll() {
+      renderGradeOptions();
+      renderDashboard();
+      renderApplicants();
+      renderDocuments();
+      renderInterviews();
+      renderResults();
+      renderPayments();
+      renderReport();
+      renderSettings();
+    }
+
+    function renderGradeOptions() {
+      const selectors = [document.getElementById('gradeSelect'), document.getElementById('filterGrade')];
+      selectors.forEach(select => {
+        if (!select) return;
+        const current = select.value;
+        const first = select.id === 'filterGrade' ? '<option value="">Todos los grados</option>' : '';
+        select.innerHTML = first + state.settings.grades.map(g => `<option>${g}</option>`).join('');
+        if (current) select.value = current;
+      });
+      if (!document.getElementById('schoolYear').value) document.getElementById('schoolYear').value = new Date().getFullYear();
+      if (!document.getElementById('feeAmount').value) document.getElementById('feeAmount').value = state.settings.defaultFee;
+      document.getElementById('sideSchoolName').textContent = state.settings.schoolName;
+    }
+
+    function renderDashboard() {
+      const total = state.applicants.length;
+      const admitted = state.applicants.filter(a => a.status === 'Admitido').length;
+      const interviewPending = state.applicants.filter(a => a.status === 'Entrevista programada' || a.interviewResult === 'Pendiente').length;
+      const paymentPending = state.applicants.filter(a => a.paymentStatus === 'Pendiente').length;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAdmitidos').textContent = admitted;
+      document.getElementById('statEntrevistas').textContent = interviewPending;
+      document.getElementById('statPagos').textContent = paymentPending;
+
+      const last = [...state.applicants].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0,5);
+      document.getElementById('lastApplicantsTable').innerHTML = last.length ? last.map(a => `
+        <tr><td><strong>${a.studentName}</strong></td><td>${a.grade}</td><td>${badge(a.status)}</td><td>${new Date(a.createdAt).toLocaleDateString('es-CO')}</td></tr>
+      `).join('') : '<tr><td colspan="4">No hay aspirantes registrados.</td></tr>';
+
+      const statuses = ['Inscrito','Documentos pendientes','Entrevista programada','Lista de espera','Admitido','Rechazado'];
+      document.getElementById('statusSummary').innerHTML = statuses.map(status => {
+        const count = state.applicants.filter(a => a.status === status).length;
+        const percent = total ? Math.round((count / total) * 100) : 0;
+        return `<div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${status}</strong><span>${count} (${percent}%)</span></div><div style="height:10px;background:#eef5f1;border-radius:999px;overflow:hidden;"><div style="height:100%;width:${percent}%;background:#d4af37;"></div></div></div>`;
+      }).join('');
+    }
+
+    function getFilteredApplicants() {
+      const q = document.getElementById('searchApplicant')?.value?.toLowerCase() || '';
+      const grade = document.getElementById('filterGrade')?.value || '';
+      const status = document.getElementById('filterStatus')?.value || '';
+      return state.applicants.filter(a => {
+        const text = `${a.studentName} ${a.docNumber} ${a.guardianName} ${a.guardianEmail}`.toLowerCase();
+        return (!q || text.includes(q)) && (!grade || a.grade === grade) && (!status || a.status === status);
+      });
+    }
+
+    function renderApplicants() {
+      const data = getFilteredApplicants();
+      document.getElementById('applicantsTable').innerHTML = data.length ? data.map(a => `
+        <tr>
+          <td><strong>${a.studentName}</strong><br><span style="color:#667085;">${a.previousSchool || 'Sin institución previa'}</span></td>
+          <td>${a.docType}<br><strong>${a.docNumber}</strong></td>
+          <td>${a.grade}<br>${a.schoolYear}</td>
+          <td>${a.guardianName}<br><span style="color:#667085;">${a.guardianPhone || ''}</span></td>
+          <td>${badge(a.status)}</td>
+          <td>${a.paymentStatus}<br><strong>${formatMoney(a.feeAmount)}</strong></td>
+          <td>
+            <div class="toolbar" style="margin:0;">
+              <button class="btn btn-light" onclick="editApplicant('${a.id}')">Editar</button>
+              <button class="btn btn-outline" onclick="printApplicant('${a.id}')">Imprimir</button>
+              <button class="btn btn-danger" onclick="deleteApplicant('${a.id}')">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="7"><div class="empty">No hay aspirantes con esos filtros.</div></td></tr>';
+    }
+
+    document.getElementById('applicantForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('editingId').value || crypto.randomUUID();
+      const existing = state.applicants.find(a => a.id === id);
+      const applicant = {
+        id,
+        studentName: document.getElementById('studentName').value.trim(),
+        docType: document.getElementById('docType').value,
+        docNumber: document.getElementById('docNumber').value.trim(),
+        birthDate: document.getElementById('birthDate').value,
+        grade: document.getElementById('gradeSelect').value,
+        schoolYear: document.getElementById('schoolYear').value,
+        previousSchool: document.getElementById('previousSchool').value.trim(),
+        previousAverage: document.getElementById('previousAverage').value,
+        guardianName: document.getElementById('guardianName').value.trim(),
+        guardianPhone: document.getElementById('guardianPhone').value.trim(),
+        guardianEmail: document.getElementById('guardianEmail').value.trim(),
+        relationship: document.getElementById('relationship').value,
+        address: document.getElementById('address').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        status: document.getElementById('statusSelect').value,
+        interviewDate: document.getElementById('interviewDate').value,
+        interviewer: document.getElementById('interviewer').value.trim(),
+        interviewResult: document.getElementById('interviewResult').value,
+        feeAmount: Number(document.getElementById('feeAmount').value || 0),
+        paymentStatus: document.getElementById('paymentStatus').value,
+        paymentMethod: document.getElementById('paymentMethod').value,
+        notes: document.getElementById('notes').value.trim(),
+        documents: existing?.documents || { idDoc: false, grades: false, eps: false, photo: false, clearance: false, form: false },
+        createdAt: existing?.createdAt || new Date().toISOString()
+      };
+      if (existing) {
+        state.applicants = state.applicants.map(a => a.id === id ? applicant : a);
+      } else {
+        state.applicants.push(applicant);
+      }
+      saveState();
+      clearForm();
+      showSection('aspirantes');
+      alert('Inscripción guardada correctamente.');
+    });
+
+    function editApplicant(id) {
+      const a = state.applicants.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('editingId').value = a.id;
+      document.getElementById('studentName').value = a.studentName;
+      document.getElementById('docType').value = a.docType;
+      document.getElementById('docNumber').value = a.docNumber;
+      document.getElementById('birthDate').value = a.birthDate;
+      document.getElementById('gradeSelect').value = a.grade;
+      document.getElementById('schoolYear').value = a.schoolYear;
+      document.getElementById('previousSchool').value = a.previousSchool;
+      document.getElementById('previousAverage').value = a.previousAverage;
+      document.getElementById('guardianName').value = a.guardianName;
+      document.getElementById('guardianPhone').value = a.guardianPhone;
+      document.getElementById('guardianEmail').value = a.guardianEmail;
+      document.getElementById('relationship').value = a.relationship;
+      document.getElementById('address').value = a.address;
+      document.getElementById('city').value = a.city;
+      document.getElementById('statusSelect').value = a.status;
+      document.getElementById('interviewDate').value = a.interviewDate;
+      document.getElementById('interviewer').value = a.interviewer;
+      document.getElementById('interviewResult').value = a.interviewResult;
+      document.getElementById('feeAmount').value = a.feeAmount;
+      document.getElementById('paymentStatus').value = a.paymentStatus;
+      document.getElementById('paymentMethod').value = a.paymentMethod;
+      document.getElementById('notes').value = a.notes;
+      document.getElementById('formTitle').textContent = 'Editar inscripción';
+      showSection('nuevo');
+    }
+
+    function clearForm() {
+      document.getElementById('applicantForm').reset();
+      document.getElementById('editingId').value = '';
+      document.getElementById('formTitle').textContent = 'Nueva inscripción';
+      document.getElementById('schoolYear').value = new Date().getFullYear();
+      document.getElementById('feeAmount').value = state.settings.defaultFee;
+      renderGradeOptions();
+    }
+
+    function deleteApplicant(id) {
+      if (!confirm('¿Eliminar este aspirante?')) return;
+      state.applicants = state.applicants.filter(a => a.id !== id);
+      saveState();
+    }
+
+    function renderDocuments() {
+      const docs = [
+        ['idDoc', 'Documento'], ['grades', 'Notas'], ['eps', 'EPS'], ['photo', 'Foto'], ['clearance', 'Paz y salvo'], ['form', 'Formulario']
+      ];
+      document.getElementById('documentsTable').innerHTML = state.applicants.length ? state.applicants.map(a => {
+        const checked = docs.filter(([key]) => a.documents?.[key]).length;
+        const percent = Math.round((checked / docs.length) * 100);
+        return `<tr>
+          <td><strong>${a.studentName}</strong><br>${a.grade}</td>
+          ${docs.map(([key]) => `<td><input type="checkbox" ${a.documents?.[key] ? 'checked' : ''} onchange="toggleDocument('${a.id}','${key}',this.checked)" /></td>`).join('')}
+          <td><strong>${percent}%</strong><div style="height:8px;background:#eef5f1;border-radius:999px;overflow:hidden;margin-top:6px;"><div style="height:100%;width:${percent}%;background:#d4af37;"></div></div></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="8"><div class="empty">No hay aspirantes registrados.</div></td></tr>';
+    }
+
+    function toggleDocument(id, key, value) {
+      const a = state.applicants.find(x => x.id === id);
+      if (!a) return;
+      a.documents = a.documents || {};
+      a.documents[key] = value;
+      if (Object.values(a.documents).some(v => !v) && a.status === 'Inscrito') a.status = 'Documentos pendientes';
+      saveState();
+    }
+
+    function renderInterviews() {
+      document.getElementById('interviewsTable').innerHTML = state.applicants.length ? state.applicants.map(a => `
+        <tr>
+          <td><strong>${a.studentName}</strong></td>
+          <td>${a.grade}</td>
+          <td>${formatDate(a.interviewDate)}</td>
+          <td>${a.interviewer || 'Sin asignar'}</td>
+          <td>${a.interviewResult}</td>
+          <td><button class="btn btn-light" onclick="editApplicant('${a.id}')">Programar / editar</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="6"><div class="empty">No hay entrevistas.</div></td></tr>';
+    }
+
+    function renderResults() {
+      const statuses = ['Inscrito','Documentos pendientes','Entrevista programada','Lista de espera','Admitido','Rechazado'];
+      document.getElementById('resultsTable').innerHTML = state.applicants.length ? state.applicants.map(a => `
+        <tr>
+          <td><strong>${a.studentName}</strong></td>
+          <td>${a.grade}</td>
+          <td>${a.previousAverage || 'No registra'}</td>
+          <td>${a.interviewResult}</td>
+          <td>${badge(a.status)}</td>
+          <td><select onchange="changeStatus('${a.id}', this.value)">${statuses.map(s => `<option ${a.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+          <td><button class="btn btn-outline" onclick="printApplicant('${a.id}')">Imprimir ficha</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="7"><div class="empty">No hay resultados registrados.</div></td></tr>';
+    }
+
+    function changeStatus(id, value) {
+      const a = state.applicants.find(x => x.id === id);
+      if (!a) return;
+      a.status = value;
+      saveState();
+    }
+
+    function renderPayments() {
+      document.getElementById('paymentsTable').innerHTML = state.applicants.length ? state.applicants.map(a => `
+        <tr>
+          <td><strong>${a.studentName}</strong></td>
+          <td>${a.grade}</td>
+          <td>${formatMoney(a.feeAmount)}</td>
+          <td>${a.paymentStatus}</td>
+          <td>${a.paymentMethod}</td>
+          <td>
+            <div class="toolbar" style="margin:0;">
+              <button class="btn btn-gold" onclick="markPaid('${a.id}')">Marcar pagado</button>
+              <button class="btn btn-outline" onclick="printReceipt('${a.id}')">Recibo</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="6"><div class="empty">No hay pagos registrados.</div></td></tr>';
+    }
+
+    function markPaid(id) {
+      const a = state.applicants.find(x => x.id === id);
+      if (!a) return;
+      a.paymentStatus = 'Pagado';
+      if (a.paymentMethod === 'No aplica') a.paymentMethod = 'Efectivo';
+      saveState();
+    }
+
+    function renderReport() {
+      const total = state.applicants.length;
+      const income = state.applicants.filter(a => a.paymentStatus === 'Pagado').reduce((sum, a) => sum + Number(a.feeAmount || 0), 0);
+      const pending = state.applicants.filter(a => a.paymentStatus === 'Pendiente').reduce((sum, a) => sum + Number(a.feeAmount || 0), 0);
+      const byGrade = state.settings.grades.map(g => ({ grade: g, count: state.applicants.filter(a => a.grade === g).length })).filter(x => x.count > 0);
+      document.getElementById('generalReport').innerHTML = `
+        <p><strong>Total de aspirantes:</strong> ${total}</p>
+        <p><strong>Ingresos por inscripción:</strong> ${formatMoney(income)}</p>
+        <p><strong>Cartera pendiente por inscripción:</strong> ${formatMoney(pending)}</p>
+        <h4>Aspirantes por grado</h4>
+        ${byGrade.length ? byGrade.map(x => `<p>${x.grade}: <strong>${x.count}</strong></p>`).join('') : '<p>No hay datos por grado.</p>'}
+      `;
+    }
+
+    function renderSettings() {
+      if (document.activeElement && document.getElementById('settingsForm').contains(document.activeElement)) return;
+      document.getElementById('schoolName').value = state.settings.schoolName;
+      document.getElementById('schoolNit').value = state.settings.nit;
+      document.getElementById('schoolPhone').value = state.settings.phone;
+      document.getElementById('schoolEmail').value = state.settings.email;
+      document.getElementById('schoolAddress').value = state.settings.address;
+      document.getElementById('defaultFee').value = state.settings.defaultFee;
+      document.getElementById('gradesConfig').value = state.settings.grades.join(', ');
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      state.settings.schoolName = document.getElementById('schoolName').value.trim();
+      state.settings.nit = document.getElementById('schoolNit').value.trim();
+      state.settings.phone = document.getElementById('schoolPhone').value.trim();
+      state.settings.email = document.getElementById('schoolEmail').value.trim();
+      state.settings.address = document.getElementById('schoolAddress').value.trim();
+      state.settings.defaultFee = Number(document.getElementById('defaultFee').value || 0);
+      state.settings.grades = document.getElementById('gradesConfig').value.split(',').map(x => x.trim()).filter(Boolean);
+      saveState();
+      alert('Configuración guardada.');
+    });
+
+    function getApplicant(id) {
+      return state.applicants.find(a => a.id === id);
+    }
+
+    function printApplicant(id) {
+      const a = getApplicant(id);
+      if (!a) return;
+      const docs = a.documents || {};
+      const docRows = [
+        ['Documento de identidad', docs.idDoc], ['Certificado de notas', docs.grades], ['EPS o salud', docs.eps], ['Foto', docs.photo], ['Paz y salvo', docs.clearance], ['Formulario firmado', docs.form]
+      ].map(([name, ok]) => `<tr><td>${name}</td><td>${ok ? 'Recibido' : 'Pendiente'}</td></tr>`).join('');
+      document.getElementById('printArea').innerHTML = `
+        <div class="certificate">
+          <div class="cert-head">
+            <div class="cert-logo">A</div>
+            <h1>${state.settings.schoolName}</h1>
+            <p>NIT ${state.settings.nit} | ${state.settings.address}</p>
+            <p>${state.settings.phone} | ${state.settings.email}</p>
+          </div>
+          <h2 class="cert-title">Ficha de admisión</h2>
+          <div class="cert-grid">
+            <div class="cert-item"><strong>Aspirante</strong>${a.studentName}</div>
+            <div class="cert-item"><strong>Documento</strong>${a.docType} ${a.docNumber}</div>
+            <div class="cert-item"><strong>Grado al que aspira</strong>${a.grade}</div>
+            <div class="cert-item"><strong>Año lectivo</strong>${a.schoolYear}</div>
+            <div class="cert-item"><strong>Fecha de nacimiento</strong>${a.birthDate || 'No registra'}</div>
+            <div class="cert-item"><strong>Institución anterior</strong>${a.previousSchool || 'No registra'}</div>
+            <div class="cert-item"><strong>Promedio anterior</strong>${a.previousAverage || 'No registra'}</div>
+            <div class="cert-item"><strong>Estado del proceso</strong>${a.status}</div>
+          </div>
+          <h3>Datos del acudiente</h3>
+          <div class="cert-grid">
+            <div class="cert-item"><strong>Nombre</strong>${a.guardianName}</div>
+            <div class="cert-item"><strong>Parentesco</strong>${a.relationship}</div>
+            <div class="cert-item"><strong>Teléfono</strong>${a.guardianPhone || 'No registra'}</div>
+            <div class="cert-item"><strong>Correo</strong>${a.guardianEmail || 'No registra'}</div>
+            <div class="cert-item"><strong>Dirección</strong>${a.address || 'No registra'}</div>
+            <div class="cert-item"><strong>Ciudad</strong>${a.city || 'No registra'}</div>
+          </div>
+          <h3>Proceso</h3>
+          <div class="cert-grid">
+            <div class="cert-item"><strong>Entrevista</strong>${formatDate(a.interviewDate)}</div>
+            <div class="cert-item"><strong>Entrevistador</strong>${a.interviewer || 'No asignado'}</div>
+            <div class="cert-item"><strong>Resultado entrevista</strong>${a.interviewResult}</div>
+            <div class="cert-item"><strong>Pago inscripción</strong>${a.paymentStatus} - ${formatMoney(a.feeAmount)}</div>
+          </div>
+          <h3>Documentos</h3>
+          <table class="cert-table"><thead><tr><th>Documento</th><th>Estado</th></tr></thead><tbody>${docRows}</tbody></table>
+          <h3>Observaciones</h3>
+          <p>${a.notes || 'Sin observaciones registradas.'}</p>
+          <div class="signature-area">
+            <div class="signature-line">Firma admisiones</div>
+            <div class="signature-line">Firma acudiente</div>
+          </div>
+        </div>`;
+      window.print();
+    }
+
+    function printReceipt(id) {
+      const a = getApplicant(id);
+      if (!a) return;
+      document.getElementById('printArea').innerHTML = `
+        <div class="certificate">
+          <div class="cert-head">
+            <div class="cert-logo">$</div>
+            <h1>${state.settings.schoolName}</h1>
+            <p>NIT ${state.settings.nit} | ${state.settings.address}</p>
+          </div>
+          <h2 class="cert-title">Recibo de pago de inscripción</h2>
+          <div class="cert-grid">
+            <div class="cert-item"><strong>Recibido de</strong>${a.guardianName}</div>
+            <div class="cert-item"><strong>Aspirante</strong>${a.studentName}</div>
+            <div class="cert-item"><strong>Grado</strong>${a.grade}</div>
+            <div class="cert-item"><strong>Concepto</strong>Inscripción proceso de admisión ${a.schoolYear}</div>
+            <div class="cert-item"><strong>Valor</strong>${formatMoney(a.feeAmount)}</div>
+            <div class="cert-item"><strong>Estado</strong>${a.paymentStatus}</div>
+            <div class="cert-item"><strong>Medio de pago</strong>${a.paymentMethod}</div>
+            <div class="cert-item"><strong>Fecha de generación</strong>${new Date().toLocaleDateString('es-CO')}</div>
+          </div>
+          <p>Este documento certifica el registro del pago asociado al proceso de admisión. No reemplaza la matrícula académica.</p>
+          <div class="signature-area">
+            <div class="signature-line">Tesorería</div>
+            <div class="signature-line">Recibido por acudiente</div>
+          </div>
+        </div>`;
+      window.print();
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      downloadFile('admisiones_colegio.json', JSON.stringify(state, null, 2), 'application/json');
+    }
+
+    function exportCSV() {
+      const headers = ['Nombre','Documento','Grado','Año','Acudiente','Teléfono','Correo','Estado','Pago','Valor','Entrevista'];
+      const rows = state.applicants.map(a => [a.studentName, `${a.docType} ${a.docNumber}`, a.grade, a.schoolYear, a.guardianName, a.guardianPhone, a.guardianEmail, a.status, a.paymentStatus, a.feeAmount, a.interviewResult]);
+      const csv = [headers, ...rows].map(row => row.map(cell => `"${String(cell ?? '').replaceAll('"','""')}"`).join(',')).join('\n');
+      downloadFile('aspirantes_admisiones.csv', csv, 'text/csv;charset=utf-8');
+    }
+
+    function resetDemo() {
+      if (!confirm('¿Restaurar datos de ejemplo? Se borrarán los cambios actuales.')) return;
+      state = structuredClone(defaultState);
+      saveState();
+      alert('Demo restaurado.');
+    }
+
+    Object.assign(window, {
+      logout,
+      toggleSidebar,
+      showSection,
+      exportJSON,
+      exportCSV,
+      clearForm,
+      editApplicant,
+      printApplicant,
+      deleteApplicant,
+      toggleDocument,
+      changeStatus,
+      markPaid,
+      printReceipt,
+      resetDemo
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
